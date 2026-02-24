@@ -1,0 +1,21 @@
+{
+  "name": "restaurant-landing-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo base para una landing de restaurante con frontend y backend",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace frontend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "build": "npm run build --workspace shared && npm run build --workspace backend && npm run build --workspace frontend",
+    "lint": "npm run lint --workspace frontend && npm run lint --workspace backend",
+    "test": "npm run test --workspace backend && npm run test --workspace frontend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
